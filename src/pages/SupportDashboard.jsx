@@ -333,12 +333,13 @@ const [showLookupDropdown, setShowLookupDropdown] = useState(false);
     }
 
     setAllTickets(allData);
-    const mine = allData.filter(t =>
-  (t.assignTo && currentUser?.name &&
-  t.assignTo.toLowerCase().trim() === currentUser.name.toLowerCase().trim()) ||
-  (t.resolvedBy && currentUser?.name &&
-  t.resolvedBy.toLowerCase().trim() === currentUser.name.toLowerCase().trim())
-);
+       const mine = allData.filter(t => {
+      const meLc         = (currentUser?.name || "").toLowerCase().trim();
+      const assignedToMe = (t.assignTo   || "").toLowerCase().trim() === meLc;
+      const resolvedByMe = (t.resolvedBy || "").toLowerCase().trim() === meLc;
+      const stillActive  = ["open", "pending", "reopened"].includes((t.status || "open").toLowerCase());
+      return assignedToMe || (resolvedByMe && !stillActive);
+    });
        const myNameLc  = (currentUser?.name  || "").toLowerCase().trim();
 const myEmailLc = (currentUser?.email || "").toLowerCase().trim();
 const alertable = mine.filter(t =>
