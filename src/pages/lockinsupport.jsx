@@ -410,6 +410,7 @@ const handleResolve = async (ticketId) => {
           <option value="Under Discussion">Under Discussion</option>
           <option value="Under Process">Under Process</option>
           <option value="With OEM">With OEM</option>    
+          <option value="Customer Support">Customer Support</option>    
         </select>
       </div>
       <div style={{ marginBottom:20 }}>
