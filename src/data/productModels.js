@@ -106,6 +106,11 @@ export const PRODUCT_MODELS = {
     "SY-GPON-4000-WDAONT",
     "SY-GPON-4020-WDONT",
 
+    "SY-GPON-4010-AX3000-PRO",
+    "SY-GPON-4000-AX3000-PRO",
+    "SY-GPON-4010-WADONT-PRO",
+    "SY-GPON-4000-WADONT-PRO",
+
     "other"
   ],
 
